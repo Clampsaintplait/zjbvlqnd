@@ -1,0 +1,29 @@
+{
+  "name": "Bellfall",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "Shared": { "$path": "src/ReplicatedStorage/Shared" } },
+    "ServerScriptService": { "$path": "src/ServerScriptService" },
+    "ServerStorage": { "Builders": { "$path": "src/ServerStorage/Builders" } },
+    "StarterPlayer": {
+      "$properties": {
+        "LoadCharacterAppearance": false,
+        "EnableMouseLockOption": false,
+        "AutoJumpEnabled": false,
+        "CharacterUseJumpPower": true,
+        "CharacterJumpPower": 49,
+        "CharacterWalkSpeed": 19,
+        "CameraMinZoomDistance": 5,
+        "CameraMaxZoomDistance": 26
+      },
+      "StarterPlayerScripts": { "$path": "src/StarterPlayer/StarterPlayerScripts" }
+    },
+    "StarterGui": {
+      "Bellfall": {
+        "$className": "ScreenGui",
+        "$properties": { "ResetOnSpawn": false, "ZIndexBehavior": "Sibling", "ScreenInsets": "CoreUISafeInsets" }
+      }
+    },
+    "Workspace": { "$properties": { "StreamingEnabled": true } }
+  }
+}
