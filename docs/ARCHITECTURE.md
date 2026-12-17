@@ -21,3 +21,11 @@ Run `python3 tools/studio.py --verify` and execute the emitted verification batc
 ## Verification
 
 Use `rojo build`, then `luau-lsp analyze --definitions=@roblox=globalTypes.d.luau --sourcemap=sourcemap.json src/` with the matching Roblox definitions. In Studio, record a runtime log cursor, start Solo Play, run the corresponding `tests/*.server.luau` and `tests/*.client.luau` expressions in their live VMs, capture the viewport, read all peers' log entries since the cursor, and stop. Use fresh servers between destructive test scenarios. Evidence belongs in `docs/audit/`; never commit private player information or old screenshots as current.
+
+## Combat and presentation
+
+- Roster and Training create State actors. Combat is the intent gate. Battle resolves server-only overlap boxes, radii, cover rays, defense, launch and damage. Temporary server network ownership covers hit reactions and movement bursts. Tracked deadlines use server time and interrupted attacks invalidate pending hits. Ragdoll toggles joint constraints and restores the same motors.
+- StarterPlayerScripts.Controllers.Input sends only intents; VFXController, AudioController and AnimController consume authoritative cues. Motor transforms are evaluated locally per replicated fighter from a synchronized timestamp; no animation asset is required. The persistent HUD reads replicated character attributes. Input: M1 attacks, hold Jump on the fourth for an uppercut or finish aloft to slam; F guards, Q dashes or cancels a tumble, G awakens, 1–4 use skills, C opens the roster, H opens preferences.
+- Re-run the combat test on a fresh server, not mid-match. The motion test uses the actual client controller. The tests exercise live physics, alter temporary server data and must **not** be installed as runtime scripts.
+
+Files named `phase1_geometry_*` are explicitly watermarked offline perspective checks of visible part transforms, shapes (including built-in spheres), sizes, colors and transparency read from the live Studio Edit model. They help inspect construction but do not reproduce native shading, particles or the UI and do not pass Studio's screenshot gate. `*_diagnostic.png` are actual captures from the affected Studio viewport.

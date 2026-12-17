@@ -36,17 +36,35 @@
       ],
       "verified": [
         "Solo: 0 script errors or warnings. A paving, wall, gate and shoji test broke 116 pieces in 27 groups, capped at 22 chips, and restored all properties.",
-        "A second cycle cleared the occupant to X=65.95. All 4,794 visible transforms and colors matched after restore. Five sound keys loaded; 18 script digests matched."
+        "A second cycle cleared the occupant to X=65.95. All 4,794 visible transforms and colors matched after restore. Five sound keys loaded; 18 script digests matched.",
+        "Watermarked geometry previews inspected separately; not Studio screenshots."
       ],
       "audit": [
-        "phase1_viewport_diagnostic.png"
+        "phase1_viewport_diagnostic.png",
+        "phase1_geometry_overview.png",
+        "phase1_geometry_hall.png",
+        "phase1_geometry_torii.png",
+        "phase1_geometry_grove.png"
       ],
       "remaining": "Studio returned identical dark frames for the approach, hall and dojo (3 draw calls / 28 triangles). Fresh native landmark, impact and rebuilt views still required."
     },
     {
       "id": 2,
       "name": "Combat, training & motion",
-      "status": "pending"
+      "status": "in_progress",
+      "summary": "Combat, motion, sparring and initial HUD installed, not gameplay-approved.",
+      "built": [
+        "Four-hit chain, uppercut/downslam, directional dash, block/parry, guard break, wall contact, R6 ragdoll/evasive, meter and awakening scaffolding",
+        "Weakest Dummy, Blocking Dummy, Sparring Bot; server hit resolution, replicated procedural motion, feedback, initial HUD and input"
+      ],
+      "verified": [
+        "Rojo build, Luau compilation, strict source/test analysis and 28 script digests passed before the stop.",
+        "Solo startup reached server and client; initial scoped Output contained zero messages. HUD capture showed dark 3D and chat overlay near roster. Playtest stopped on request."
+      ],
+      "audit": [
+        "phase2_hud_diagnostic.png"
+      ],
+      "remaining": "tests/combat.server.luau and tests/motion.client.luau have NOT run in Studio. No Phase 2 gameplay or multiplayer sign-off."
     },
     {
       "id": 3,
@@ -84,10 +102,118 @@
       "status": "pending"
     }
   ],
-  "fighters": {},
+  "fighters": {
+    "Mira": {
+      "status": "training placeholder only",
+      "base": [
+        "Rising Palm",
+        "Flash Step",
+        "Crescent",
+        "Ground Pulse"
+      ],
+      "ult": [
+        "Sky Palm",
+        "Comet Step",
+        "Moon Arc",
+        "Quake"
+      ],
+      "signatureKit": false
+    },
+    "Rook": {
+      "status": "not playable"
+    },
+    "Kite": {
+      "status": "not playable"
+    },
+    "Vesper": {
+      "status": "not playable; Atlas geometry staged only"
+    },
+    "Flint": {
+      "status": "not playable; relic geometry staged only"
+    }
+  },
   "knownIssues": [
-    "Studio’s captures sometimes return UI with a dark 3D layer, including on the untouched Baseplate. Diagnostic frames are not art approval. Recheck in a visible Studio window.",
-    "Live DataStore calls are intentionally disabled in Studio."
+    "Native 3D viewport dark despite UI; phase 0/1 native art sign-off pending. Geometry previews are not Studio captures.",
+    "Initial HUD roster overlaps the platform chat notice. Compare staged/drafts/Hud.luau to the live version before deciding on changes.",
+    "Phase 2 combat and motion assertions unrun. Character-specific abilities, adaptation, domain gameplay and clashes are not implemented.",
+    "Studio uses mock profiles; production DataStores, wins attribution, final mobile and multiplayer QA are not verified."
   ],
-  "next": "Recheck the native camera, then verify the combat and training slice on the academy court."
+  "next": "Resume Phase 2, not Phase 3. Confirm live place and verify mirror; bring the viewport into view, run tests/combat.server.luau and tests/motion.client.luau in the respective solo VMs, review Output, fix regressions and redo missing native visual audits before new features.",
+  "status": "in_progress",
+  "checkpoint": "Checkpoint: account handoff before quota limit",
+  "lastFunctionalCheckpoint": "cbd39b1",
+  "stopReason": "User requested immediate quota handoff during Phase 2. No further development or playtesting.",
+  "studio": {
+    "placeId": 85616827989299,
+    "mode": "edit",
+    "playtestStopped": true,
+    "published": false,
+    "savedPlaceFileConfirmed": false,
+    "scriptCount": 28,
+    "parity": "All 28 src scripts matched the live Studio editor by SHA-256 immediately before the last solo start. No further script edits in Studio.",
+    "workspace": "Starfall; original template retained in ServerStorage.OriginalTemplate; training actors and remotes are runtime only.",
+    "settings": "default.project.json defines StarterGui.Bellfall, movement settings, streaming and Realistic lighting."
+  },
+  "sourceManifest": {
+    "src/ReplicatedStorage/Shared/Codex.luau": "862efc7f332a00ea322915d3f386bc7303803d7a0fc1076a02ebc2978e723787",
+    "src/ReplicatedStorage/Shared/Config.luau": "87e640923a1e47f9b9da3a8339bbb5e5cb9cc52f30fbf5232c9717800dea8079",
+    "src/ReplicatedStorage/Shared/Maid.luau": "2aa7f30322f1bf7a3b51301ccc9eae3a7fc20c2e53169cce9dad72982e5532b7",
+    "src/ReplicatedStorage/Shared/Net.luau": "f049c3e539e83719d977a295b42cabc9bfa35a8b0b785deb75dbc447f3bf8e4e",
+    "src/ServerScriptService/Services/Battle.luau": "8b15248c98e0841de178f1a818bcdb8c40d386ccb86722e524a7586eb3b28078",
+    "src/ServerScriptService/Services/Combat.luau": "2bd819bed9f6a6e1548efe4bbbe6c452b823c43ecbd2056e271191008d5468a2",
+    "src/ServerScriptService/Services/DestructionService.luau": "e48f7bd1609c96083c939db2957c368ce2574e16a602a187ede3ecc3c48c635d",
+    "src/ServerScriptService/Services/Gateway.luau": "56a83d70aeffcb10b1ae85007c607a11313d90423cf2e3d9373b05ae5659b97f",
+    "src/ServerScriptService/Services/ProfileService.luau": "b4d15543bb981bb78b7e566e583259c259d903b6560551adc2a98c8a10513262",
+    "src/ServerScriptService/Services/Ragdoll.luau": "efe7f99191ccbf6d7d314a77b1641004111f5f870acb42863e12002c9cfab26f",
+    "src/ServerScriptService/Services/Roster.luau": "07b2711d654267e50dc90d5d686e2dc5693fe37353d03892449c779023ca1d59",
+    "src/ServerScriptService/Services/State.luau": "322aa1990038cbbad10c47f919a3f30019d39f2a6407f487898ba6620458da6a",
+    "src/ServerScriptService/Services/Training.luau": "de0529476afcc4c8545c6ecfc78c1d0742a0a112a7dfb062bdb08605529b47fd",
+    "src/ServerScriptService/Start.server.luau": "d8753c72d7626ae4af138e4c2e20555635f9142e1705864d3ac30de26627f3aa",
+    "src/ServerStorage/Builders/Approach.luau": "3ddf2c917634fcb5316e9ea25feba66ea43db4d741b62ac970a57bfd8f1b0d22",
+    "src/ServerStorage/Builders/Arena.luau": "91443b25c72279a3cc299e9ce096224c2817e8164dfedd5708a68bf99472be39",
+    "src/ServerStorage/Builders/Campus.luau": "4a8c89216ee8998b1792d1d2c8339dcb367a39eb2d9e8f88c65d1bb61193c8f1",
+    "src/ServerStorage/Builders/Kit.luau": "04ada4669660cc0b4a316b1853097f350e67703716d57fa38124b7fbb3f92375",
+    "src/ServerStorage/Builders/Landscape.luau": "c387debca473bac3074a77e12d6a0cdca95f664c989ac0ae544c8d7ec864077b",
+    "src/ServerStorage/Builders/Rig.luau": "e182608e887a24304fde565fca457e456e3ae0e690c8fcc6974937213c168265",
+    "src/StarterPlayer/StarterPlayerScripts/Controllers/AnimController.luau": "a3fb38c5ed26a4b134a3b0d9b888f589ced2bec39f1c87f47483a678b59fa365",
+    "src/StarterPlayer/StarterPlayerScripts/Controllers/AudioController.luau": "2d077f3b8cd93cbc67449a29194beb87615c75c1f07f564d7758b73b8be928a9",
+    "src/StarterPlayer/StarterPlayerScripts/Controllers/Camera.luau": "7bd200e09aa31227989a46c31437ee2b20e2dba7f7d4a275463e98eb8e68edfe",
+    "src/StarterPlayer/StarterPlayerScripts/Controllers/Hud.luau": "ae2b1ca8f8c2eb651a541085d8ae462e0f7e853320fc06bc4b801dc5ec52f259",
+    "src/StarterPlayer/StarterPlayerScripts/Controllers/Input.luau": "8c6f15c7b0db9db2149f271886c29fcbf8992fd9ff3be6fd2b0519f983e3024c",
+    "src/StarterPlayer/StarterPlayerScripts/Controllers/VFXController.luau": "a900488f749cabe5f43d670dd5fb9ba768c0f135e581b401364328eebfa2f227",
+    "src/StarterPlayer/StarterPlayerScripts/Controllers/WorldEffects.luau": "c607001650d5a7772b047d4459bfe3fec4ae0639f3be3e04a8500aa88ee5e88f",
+    "src/StarterPlayer/StarterPlayerScripts/Start.client.luau": "4b3ed8d1db90426fcd5e4fa26908559622c0c3a3589bce4ea41d6638760b65d7"
+  },
+  "stagedOnly": {
+    "staged/ServerStorage/Builders/Costume.luau": "7ff51ffb5cbbb019c707fe806d452ba7e79d1e8cc2f0c7fea474ca806362c874",
+    "staged/StarterPlayer/StarterPlayerScripts/Controllers/Familiars.luau": "d619717ebb99e35c8a047ce6b2ecb5f494f53451ff60acff072781a7abeffdc9",
+    "staged/StarterPlayer/StarterPlayerScripts/Controllers/Sanctums.luau": "87de23cf6e6d6f35632f67b9065a942b970ef9edc9920c6e2bf8490d1cf821a4",
+    "staged/StarterPlayer/StarterPlayerScripts/Controllers/SpellFX.luau": "49c0c39159d9fcba82a1cbe62381710db25ba6ef2e0955651130bb6f16f26e9a",
+    "staged/drafts/Hud.luau": "3d89c8a0e750579bbedd8b6e660a793bfb04b05fb08e5e86e1b32da6d73e78d6"
+  },
+  "stagedNotes": "Not in Studio or the Rojo build. Costume: original outfits, three relics, Atlas and dial geometry. Familiars: five animated paper summons. Sanctums: four domain sets. SpellFX: 15 procedural effects. drafts/Hud: newer unfinished variant, NOT the synced version.",
+  "tests": [
+    "tests/arena.server.luau",
+    "tests/combat.server.luau",
+    "tests/foundation.client.luau",
+    "tests/foundation.server.luau",
+    "tests/motion.client.luau",
+    "tests/restored.server.luau"
+  ],
+  "restoreFiles": [
+    "default.project.json",
+    "rokit.toml",
+    "tools/studio.py",
+    "tools/Studio.luau",
+    "docs/ARCHITECTURE.md"
+  ],
+  "auditFiles": [
+    "docs/audit/phase0_render_diagnostic.png",
+    "docs/audit/phase1_geometry_grove.png",
+    "docs/audit/phase1_geometry_hall.png",
+    "docs/audit/phase1_geometry_overview.png",
+    "docs/audit/phase1_geometry_torii.png",
+    "docs/audit/phase1_viewport_diagnostic.png",
+    "docs/audit/phase2_hud_diagnostic.png"
+  ]
 }
