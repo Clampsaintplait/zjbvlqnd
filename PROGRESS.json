@@ -27,7 +27,21 @@
     {
       "id": 1,
       "name": "Starfall Retreat & fracture",
-      "status": "pending"
+      "status": "in_progress",
+      "summary": "Starfall Retreat: twin gates, pilaster and lattice hall, dojo, bridge, koi garden, grove and cliffs.",
+      "built": [
+        "Deterministic campus with 4,806 anchored parts and Realistic sunset lighting",
+        "525 tagged fracture groups, physics and client debris budgets, 20-second tweened regeneration",
+        "Reusable local sound pool and flickering lights"
+      ],
+      "verified": [
+        "Solo: 0 script errors or warnings. A paving, wall, gate and shoji test broke 116 pieces in 27 groups, capped at 22 chips, and restored all properties.",
+        "A second cycle cleared the occupant to X=65.95. All 4,794 visible transforms and colors matched after restore. Five sound keys loaded; 18 script digests matched."
+      ],
+      "audit": [
+        "phase1_viewport_diagnostic.png"
+      ],
+      "remaining": "Studio returned identical dark frames for the approach, hall and dojo (3 draw calls / 28 triangles). Fresh native landmark, impact and rebuilt views still required."
     },
     {
       "id": 2,
@@ -75,5 +89,5 @@
     "Studio’s captures sometimes return UI with a dark 3D layer, including on the untouched Baseplate. Diagnostic frames are not art approval. Recheck in a visible Studio window.",
     "Live DataStore calls are intentionally disabled in Studio."
   ],
-  "next": "Recheck the rendered R6 avatar, then install the academy and exercise a full fracture/restore cycle."
+  "next": "Recheck the native camera, then verify the combat and training slice on the academy court."
 }

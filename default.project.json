@@ -24,6 +24,7 @@
         "$properties": { "ResetOnSpawn": false, "ZIndexBehavior": "Sibling", "ScreenInsets": "CoreUISafeInsets" }
       }
     },
+    "Lighting": { "$properties": { "LightingStyle": "Realistic", "PrioritizeLightingQuality": true } },
     "Workspace": { "$properties": { "StreamingEnabled": true } }
   }
 }
