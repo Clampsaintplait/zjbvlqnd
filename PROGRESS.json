@@ -1,0 +1,79 @@
+{
+  "game": "Bellfall",
+  "placeId": 85616827989299,
+  "source": "src",
+  "branch": "main",
+  "phases": [
+    {
+      "id": 0,
+      "name": "Foundation & R6",
+      "status": "in_progress",
+      "summary": "Custom six-joint rigs, respawn, shoulder camera, validated network and session-locked persistence.",
+      "built": [
+        "Server-created R6 characters and spawn lifecycle",
+        "Typed Net registry, server-side finite intent checks and per-player budget",
+        "Studio mock, guarded live UpdateAsync writes, lease renewal and release",
+        "Rojo project, idempotent sync, exact readback and replayable tests"
+      ],
+      "verified": [
+        "Solo: six motors, mock save, invalid inputs, camera/Shift, movement and respawn passed. Fresh run: 0 script errors, 0 warnings.",
+        "Two-client session: both observed both R6 models at matching positions, no server or client errors. Ten scripts matched by SHA-256."
+      ],
+      "audit": [
+        "phase0_render_diagnostic.png"
+      ],
+      "remaining": "Native 3D viewport audit: only the UI and lock dot were visible in this capture."
+    },
+    {
+      "id": 1,
+      "name": "Starfall Retreat & fracture",
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "name": "Combat, training & motion",
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "name": "Mira · Star Cartographer",
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "name": "Rook · Cinder Warden",
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "name": "Kite · Pulse Runner",
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "name": "Vesper · Paper Keeper & Atlas",
+      "status": "pending"
+    },
+    {
+      "id": 7,
+      "name": "Flint · Relic Courier",
+      "status": "pending"
+    },
+    {
+      "id": 8,
+      "name": "HUD, touch & profiles",
+      "status": "pending"
+    },
+    {
+      "id": 9,
+      "name": "Cross-client & device audit",
+      "status": "pending"
+    }
+  ],
+  "fighters": {},
+  "knownIssues": [
+    "Studio’s captures sometimes return UI with a dark 3D layer, including on the untouched Baseplate. Diagnostic frames are not art approval. Recheck in a visible Studio window.",
+    "Live DataStore calls are intentionally disabled in Studio."
+  ],
+  "next": "Recheck the rendered R6 avatar, then install the academy and exercise a full fracture/restore cycle."
+}
