@@ -5,6 +5,7 @@ local Maid = require(Shared.Maid)
 local Config = require(Shared.Config)
 local Rig = require(game:GetService("ServerStorage").Builders.Rig)
 local Profile = require(script.Parent.ProfileService)
+local State = require(script.Parent.State)
 local Roster = {}
 local bags: { [Player]: Maid.Bag } = {}
 local sequence = 0
@@ -27,6 +28,7 @@ function Roster.spawn(player: Player)
 	character.Parent = workspace
 	player.Character = character
 	root:SetNetworkOwner(player)
+	State.add(character, player, nil)
 	table.insert(
 		bag,
 		h.Died:Once(function()
