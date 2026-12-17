@@ -36,10 +36,15 @@
       ],
       "verified": [
         "Solo: 0 script errors or warnings. A paving, wall, gate and shoji test broke 116 pieces in 27 groups, capped at 22 chips, and restored all properties.",
-        "A second cycle cleared the occupant to X=65.95. All 4,794 visible transforms and colors matched after restore. Five sound keys loaded; 18 script digests matched."
+        "A second cycle cleared the occupant to X=65.95. All 4,794 visible transforms and colors matched after restore. Five sound keys loaded; 18 script digests matched.",
+        "Watermarked geometry previews inspected separately; not Studio screenshots."
       ],
       "audit": [
-        "phase1_viewport_diagnostic.png"
+        "phase1_viewport_diagnostic.png",
+        "phase1_geometry_overview.png",
+        "phase1_geometry_hall.png",
+        "phase1_geometry_torii.png",
+        "phase1_geometry_grove.png"
       ],
       "remaining": "Studio returned identical dark frames for the approach, hall and dojo (3 draw calls / 28 triangles). Fresh native landmark, impact and rebuilt views still required."
     },

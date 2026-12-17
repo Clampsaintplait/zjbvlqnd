@@ -3,17 +3,43 @@ local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui"):WaitForChild("Bellfall") :: ScreenGui
-local Camera = require(script.Parent.Controllers.Camera)
+local Controllers = script.Parent.Controllers
+local Camera = require(Controllers.Camera)
+local Anim = require(Controllers.AnimController)
+local Input = require(Controllers.Input)
+local VFX = require(Controllers.VFXController)
+local Hud = require(Controllers.Hud)
+local Codex = require(game:GetService("ReplicatedStorage").Shared.Codex)
 local Net = require(game:GetService("ReplicatedStorage").Shared.Net)
 local net = Net.open()
-local World = require(script.Parent.Controllers.WorldEffects)
-local Audio = require(script.Parent.Controllers.AudioController)
+local World = require(Controllers.WorldEffects)
+local Audio = require(Controllers.AudioController)
 Camera.start()
 Audio.start()
 World.start()
+Anim.start()
+VFX.start()
+Input.start(net.Intent, Hud.toggle, Hud.settings)
+Hud.start(gui, Input.send, Codex.cards, Codex.order)
 net.Feedback.OnClientEvent:Connect(function(kind: string, ...)
 	if kind == "Fracture" then
 		World.breakAt(...)
+	elseif kind == "Motion" then
+		VFX.motion(...)
+	elseif kind == "Hit" then
+		VFX.hit(...)
+	elseif kind == "Spell" then
+		VFX.spell(...)
+	elseif kind == "Combo" then
+		Hud.combo(...)
+	elseif kind == "Notice" then
+		Hud.notice(...)
+	elseif kind == "Feed" then
+		Hud.feed(...)
+	elseif kind == "Rhythm" then
+		Hud.rhythm(...)
+	elseif kind == "Spin" then
+		Hud.spin(...)
 	end
 end)
 StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)

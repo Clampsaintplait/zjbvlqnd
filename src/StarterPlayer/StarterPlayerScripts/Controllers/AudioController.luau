@@ -54,6 +54,12 @@ function Audio.play(key: string, pitch: number, volume: number, position: Vector
 			s.PlaybackSpeed = pitch * rng:NextNumber(0.94, 1.06)
 			s.Volume = math.clamp(volume * attenuation, 0, 0.85)
 			s:Play()
+			local life = if key == "Rush" then 0.28 elseif key == "Wood" then 0.22 else 0.74
+			if s.TimeLength / s.PlaybackSpeed > life then
+				task.delay(life, function()
+					s:Stop()
+				end)
+			end
 			return
 		end
 	end
